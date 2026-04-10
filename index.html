@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Invitation — Ranjith & Gomathi</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-pale: #F5E6B8;
+    --deep-red: #7B1C1C;
+    --crimson: #A31515;
+    --terracotta: #C4622D;
+    --cream: #FDF6E3;
+    --dark-bg: #0A0608;
+    --maroon: #5C0A0A;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'EB Garamond', Georgia, serif;
+    background: var(--cream);
+    color: #2a1a08;
+    overflow-x: hidden;
+  }
+
+  /* ─── FLOATING LAMPS ─── */
+  .floating-lamp {
+    position: fixed;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  .floating-lamp.visible { opacity: 1; }
+  .lamp-body { animation: sway 3s ease-in-out infinite; transform-origin: center top; }
+  .lamp-flame { animation: flicker 0.4s ease-in-out infinite alternate; transform-origin: center bottom; }
+
+  @keyframes sway {
+    0%,100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+  }
+  @keyframes flicker {
+    0% { transform: scaleY(1) scaleX(1); opacity: 0.9; }
+    100% { transform: scaleY(1.15) scaleX(0.88); opacity: 1; }
+  }
+  @keyframes glow-pulse {
+    0%,100% { filter: drop-shadow(0 0 6px #FFB83088); }
+    50% { filter: drop-shadow(0 0 14px #FFDB5088); }
+  }
+  .lamp-glow { animation: glow-pulse 1.2s ease-in-out infinite; }
+
+  /* ─── HERO ─── */
+  #hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 700px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, #05020A 0%, #1A0610 25%, #3A1008 55%, #7B3010 78%, #C4622D 92%, #E8A030 100%);
+  }
+
+  #stars-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+  }
+
+  #temple-svg {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(700px, 95vw);
+    z-index: 1;
+  }
+
+  .hero-text {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    margin-top: -10vh;
+    will-change: transform, opacity;
+  }
+
+  .hero-blessing {
+    font-family: 'EB Garamond', serif;
+    font-size: clamp(13px, 2vw, 17px);
+    color: #FFD98A;
+    letter-spacing: 0.18em;
+    margin-bottom: 18px;
+    text-shadow: 0 1px 12px #00000088;
+  }
+
+  .hero-names {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(28px, 6vw, 68px);
+    font-weight: 700;
+    color: #F5E6B8;
+    line-height: 1.15;
+    text-shadow: 0 2px 30px #0008, 0 0 60px #C9A84C55;
+    letter-spacing: 0.04em;
+  }
+
+  .hero-ampersand {
+    font-family: 'EB Garamond', serif;
+    font-size: clamp(26px, 5vw, 54px);
+    color: var(--gold);
+    display: block;
+    line-height: 1.2;
+  }
+
+  .hero-date {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(13px, 2vw, 18px);
+    color: var(--gold-light);
+    letter-spacing: 0.25em;
+    margin-top: 16px;
+    text-shadow: 0 1px 8px #00000066;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    color: var(--gold-light);
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ─── KOLAM DIVIDER ─── */
+  .kolam-divider { display: block; width: 100%; max-width: 640px; margin: 0 auto; }
+
+  /* ─── SECTIONS ─── */
+  section {
+    padding: 64px 24px;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(20px, 4vw, 32px);
+    color: var(--deep-red);
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  .section-subtitle {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    color: var(--terracotta);
+    text-align: center;
+    letter-spacing: 0.22em;
+    margin-bottom: 40px;
+  }
+
+  /* ─── BLESSING SECTION ─── */
+  #blessing {
+    background: linear-gradient(135deg, #FDF6E3 0%, #FBF0D0 100%);
+    max-width: 100%;
+    padding: 72px 24px;
+  }
+
+  .blessing-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .blessing-verse {
+    font-size: clamp(18px, 3vw, 24px);
+    font-style: italic;
+    color: var(--maroon);
+    line-height: 1.8;
+    margin-bottom: 10px;
+  }
+
+  .blessing-translation {
+    font-size: 14px;
+    color: var(--terracotta);
+    letter-spacing: 0.1em;
+    margin-bottom: 48px;
+  }
+
+  .family-block {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 24px;
+    align-items: start;
+    margin-top: 40px;
+  }
+
+  .family-side { text-align: center; }
+
+  .family-heading {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .grandparent-name {
+    font-size: 15px;
+    color: #5a3010;
+    line-height: 1.9;
+  }
+
+  .parent-name {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(14px, 2.5vw, 18px);
+    color: var(--deep-red);
+    font-weight: 600;
+    margin-top: 12px;
+    line-height: 1.7;
+  }
+
+  .family-divider {
+    width: 1px;
+    background: linear-gradient(180deg, transparent, var(--gold), transparent);
+    align-self: stretch;
+    margin: 0 8px;
+  }
+
+  .couple-names-big {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(32px, 7vw, 64px);
+    color: var(--deep-red);
+    text-align: center;
+    line-height: 1.2;
+    margin: 56px 0 8px;
+    text-shadow: 2px 2px 0 #f5e6b8;
+  }
+
+  .couple-names-big span {
+    color: var(--gold);
+    font-size: 0.6em;
+    display: block;
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+  }
+
+  /* ─── EVENTS ─── */
+  #events-section {
+    background: #FDF6E3;
+    max-width: 100%;
+    padding: 72px 24px;
+  }
+
+  .events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 28px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .event-card {
+    background: #fff;
+    border: 1px solid #E8C97A55;
+    position: relative;
+    padding: 36px 28px 28px;
+    clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px));
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .event-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    border: 1.5px solid var(--gold);
+    clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px));
+    pointer-events: none;
+    opacity: 0.6;
+  }
+
+  .event-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px #C9A84C22;
+  }
+
+  .event-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+  }
+
+  .event-name {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 16px;
+    color: var(--deep-red);
+    margin-bottom: 8px;
+  }
+
+  .event-detail {
+    font-size: 14px;
+    color: #7a4a20;
+    line-height: 1.8;
+  }
+
+  .event-detail strong {
+    color: var(--deep-red);
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    display: block;
+    margin-top: 8px;
+  }
+
+  .event-tag {
+    display: inline-block;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    border: 1px solid var(--gold-light);
+    padding: 3px 10px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  /* ─── VENUE ─── */
+  #venue-section {
+    max-width: 100%;
+    background: linear-gradient(180deg, #1A0610 0%, #2E0A0A 100%);
+    padding: 80px 24px;
+    color: var(--cream);
+  }
+
+  .venue-inner { max-width: 760px; margin: 0 auto; text-align: center; }
+
+  #venue-section .section-title { color: var(--gold-light); }
+  #venue-section .section-subtitle { color: #E8C97A88; }
+
+  .venue-name {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(22px, 4vw, 36px);
+    color: var(--gold-light);
+    margin-bottom: 12px;
+  }
+
+  .venue-address {
+    font-size: 17px;
+    color: #F5E6B8;
+    line-height: 1.9;
+    margin-bottom: 32px;
+  }
+
+  .venue-map {
+    width: 100%;
+    max-width: 600px;
+    height: 280px;
+    background: #2e1a0a;
+    border: 1px solid #C9A84C44;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .rsvp-btn {
+    display: inline-block;
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    color: var(--dark-bg);
+    background: linear-gradient(135deg, #C9A84C, #E8C97A, #C9A84C);
+    padding: 16px 48px;
+    text-decoration: none;
+    text-transform: uppercase;
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+    transition: filter 0.2s;
+  }
+  .rsvp-btn:hover { filter: brightness(1.1); }
+
+  /* ─── RSVP ─── */
+  #rsvp-section {
+    max-width: 100%;
+    background: var(--cream);
+    padding: 80px 24px;
+  }
+
+  .rsvp-form-wrap {
+    max-width: 520px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid var(--gold-light);
+    padding: 48px 40px;
+    clip-path: polygon(0 0, calc(100% - 32px) 0, 100% 32px, 100% 100%, 32px 100%, 0 calc(100% - 32px));
+    position: relative;
+  }
+
+  .rsvp-form-wrap::before {
+    content:'';
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid var(--gold);
+    clip-path: polygon(0 0, calc(100% - 32px) 0, 100% 32px, 100% 100%, 32px 100%, 0 calc(100% - 32px));
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  .form-group { margin-bottom: 20px; }
+
+  .form-group label {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--terracotta);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #E8C97A88;
+    background: #FDF6E3;
+    font-family: 'EB Garamond', serif;
+    font-size: 16px;
+    color: #2a1a08;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+
+  .form-submit {
+    width: 100%;
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    color: var(--cream);
+    background: linear-gradient(135deg, var(--deep-red), var(--crimson));
+    border: none;
+    padding: 18px;
+    text-transform: uppercase;
+    cursor: pointer;
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+    transition: filter 0.2s;
+  }
+  .form-submit:hover { filter: brightness(1.12); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #05020A;
+    padding: 60px 24px 40px;
+    text-align: center;
+  }
+
+  footer .footer-blessing {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: 19px;
+    color: var(--gold-light);
+    margin-bottom: 20px;
+  }
+
+  footer .footer-names {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 22px;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  footer .footer-date {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    color: #7a5a2a;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 600px) {
+    .family-block { grid-template-columns: 1fr; }
+    .family-divider { display: none; }
+    .rsvp-form-wrap { padding: 32px 24px; }
+    .events-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     FLOATING LAMPS (JS-controlled)
+═══════════════════════════════════════════ -->
+<div class="floating-lamp" id="lamp-left" style="left:3vw; top:30vh;">
+  <svg class="lamp-glow" width="44" height="80" viewBox="0 0 44 80" fill="none">
+    <g class="lamp-body">
+      <!-- flame -->
+      <g class="lamp-flame">
+        <ellipse cx="22" cy="14" rx="5" ry="8" fill="#FFDB50" opacity="0.95"/>
+        <ellipse cx="22" cy="16" rx="3" ry="5" fill="#FF8C00" opacity="0.8"/>
+        <ellipse cx="22" cy="18" rx="2" ry="3" fill="#fff" opacity="0.5"/>
+      </g>
+      <!-- wick -->
+      <rect x="21" y="21" width="2" height="6" fill="#8B6914"/>
+      <!-- lamp bowl -->
+      <path d="M10 30 Q10 42 22 44 Q34 42 34 30 Q34 26 22 24 Q10 26 10 30Z" fill="#C9A84C"/>
+      <path d="M10 30 Q10 38 22 40 Q34 38 34 30" stroke="#A07820" stroke-width="1" fill="none"/>
+      <!-- spout -->
+      <path d="M34 30 Q40 28 42 26 Q40 32 34 32Z" fill="#C9A84C"/>
+      <!-- base -->
+      <path d="M14 44 L12 52 Q22 56 32 52 L30 44Z" fill="#A07820"/>
+      <rect x="11" y="52" width="22" height="4" rx="2" fill="#7A5010"/>
+      <rect x="13" y="56" width="18" height="3" rx="1.5" fill="#5C3A08"/>
+      <!-- handle ring -->
+      <path d="M16 27 Q6 24 5 18 Q4 12 10 10 Q14 9 16 12" stroke="#A07820" stroke-width="1.5" fill="none"/>
+      <!-- glow on bowl -->
+      <ellipse cx="19" cy="31" rx="4" ry="2" fill="#FFE08088" opacity="0.5"/>
+    </g>
+  </svg>
+</div>
+
+<div class="floating-lamp" id="lamp-right" style="right:3vw; top:45vh;">
+  <svg class="lamp-glow" width="44" height="80" viewBox="0 0 44 80" fill="none" style="transform:scaleX(-1)">
+    <g class="lamp-body" style="animation-delay:-1.2s">
+      <g class="lamp-flame" style="animation-delay:-0.3s">
+        <ellipse cx="22" cy="14" rx="5" ry="8" fill="#FFDB50" opacity="0.95"/>
+        <ellipse cx="22" cy="16" rx="3" ry="5" fill="#FF8C00" opacity="0.8"/>
+        <ellipse cx="22" cy="18" rx="2" ry="3" fill="#fff" opacity="0.5"/>
+      </g>
+      <rect x="21" y="21" width="2" height="6" fill="#8B6914"/>
+      <path d="M10 30 Q10 42 22 44 Q34 42 34 30 Q34 26 22 24 Q10 26 10 30Z" fill="#C9A84C"/>
+      <path d="M10 30 Q10 38 22 40 Q34 38 34 30" stroke="#A07820" stroke-width="1" fill="none"/>
+      <path d="M34 30 Q40 28 42 26 Q40 32 34 32Z" fill="#C9A84C"/>
+      <path d="M14 44 L12 52 Q22 56 32 52 L30 44Z" fill="#A07820"/>
+      <rect x="11" y="52" width="22" height="4" rx="2" fill="#7A5010"/>
+      <rect x="13" y="56" width="18" height="3" rx="1.5" fill="#5C3A08"/>
+      <path d="M16 27 Q6 24 5 18 Q4 12 10 10 Q14 9 16 12" stroke="#A07820" stroke-width="1.5" fill="none"/>
+      <ellipse cx="19" cy="31" rx="4" ry="2" fill="#FFE08088" opacity="0.5"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════ -->
+<section id="hero">
+  <canvas id="stars-canvas"></canvas>
+
+  <!-- Temple SVG -->
+  <svg id="temple-svg" viewBox="0 0 700 480" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="towerGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#7B2D00"/>
+        <stop offset="30%" stop-color="#C4622D"/>
+        <stop offset="60%" stop-color="#E8913A"/>
+        <stop offset="100%" stop-color="#7B2D00"/>
+      </linearGradient>
+      <linearGradient id="stoneGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#D4842A"/>
+        <stop offset="100%" stop-color="#9A4A10"/>
+      </linearGradient>
+      <linearGradient id="darkBase" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#5C2008"/>
+        <stop offset="100%" stop-color="#2A0C02"/>
+      </linearGradient>
+      <filter id="glow">
+        <feGaussianBlur stdDeviation="3" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+
+    <!-- Ground -->
+    <rect x="0" y="440" width="700" height="40" fill="#1A0A02"/>
+    <rect x="50" y="430" width="600" height="14" rx="2" fill="#2E1205"/>
+
+    <!-- Base platform steps -->
+    <rect x="80" y="408" width="540" height="26" rx="2" fill="#5C2008"/>
+    <rect x="100" y="390" width="500" height="22" rx="2" fill="#7B2D10"/>
+    <rect x="120" y="375" width="460" height="18" rx="2" fill="#8B3A15"/>
+
+    <!-- Main hall (Mandapa) -->
+    <rect x="150" y="320" width="400" height="60" fill="url(#stoneGrad)"/>
+    <!-- Mandapa pillars -->
+    <rect x="175" y="315" width="18" height="70" fill="#9A4A10"/>
+    <rect x="220" y="315" width="18" height="70" fill="#9A4A10"/>
+    <rect x="280" y="315" width="18" height="70" fill="#9A4A10"/>
+    <rect x="340" y="315" width="18" height="70" fill="#9A4A10"/>
+    <rect x="400" y="315" width="18" height="70" fill="#9A4A10"/>
+    <rect x="460" y="315" width="18" height="70" fill="#9A4A10"/>
+    <rect x="505" y="315" width="18" height="70" fill="#9A4A10"/>
+    <!-- pillar capitals -->
+    <rect x="170" y="310" width="28" height="8" rx="2" fill="#C4622D"/>
+    <rect x="215" y="310" width="28" height="8" rx="2" fill="#C4622D"/>
+    <rect x="275" y="310" width="28" height="8" rx="2" fill="#C4622D"/>
+    <rect x="335" y="310" width="28" height="8" rx="2" fill="#C4622D"/>
+    <rect x="395" y="310" width="28" height="8" rx="2" fill="#C4622D"/>
+    <rect x="455" y="310" width="28" height="8" rx="2" fill="#C4622D"/>
+    <rect x="500" y="310" width="28" height="8" rx="2" fill="#C4622D"/>
+
+    <!-- Arched entrance (Gopura entrance) -->
+    <rect x="290" y="330" width="120" height="55" fill="#1A0A02"/>
+    <path d="M290 370 Q290 330 350 325 Q410 330 410 370Z" fill="#1A0A02"/>
+    <!-- arch decoration -->
+    <path d="M294 370 Q294 335 350 330 Q406 335 406 370" stroke="#C9A84C" stroke-width="2" fill="none"/>
+    <path d="M298 370 Q298 338 350 333 Q402 338 402 370" stroke="#E8913A" stroke-width="1" fill="none"/>
+    <!-- door panels -->
+    <rect x="298" y="365" width="24" height="25" fill="#2E1205"/>
+    <rect x="378" y="365" width="24" height="25" fill="#2E1205"/>
+    <rect x="324" y="365" width="52" height="25" fill="#1A0A02"/>
+    <!-- door knobs -->
+    <circle cx="310" cy="377" r="3" fill="#C9A84C"/>
+    <circle cx="390" cy="377" r="3" fill="#C9A84C"/>
+
+    <!-- ══════ MAIN GOPURAM (central tower) ══════ -->
+    <!-- Tier 1 (widest) -->
+    <rect x="220" y="272" width="260" height="52" fill="url(#towerGrad)"/>
+    <rect x="225" y="265" width="250" height="10" rx="1" fill="#C4622D"/>
+    <!-- decorative niches tier 1 -->
+    <rect x="240" y="277" width="22" height="32" rx="3" fill="#5C1A04"/>
+    <rect x="275" y="277" width="22" height="32" rx="3" fill="#5C1A04"/>
+    <rect x="315" y="277" width="22" height="32" rx="3" fill="#5C1A04"/>
+    <rect x="355" y="277" width="22" height="32" rx="3" fill="#5C1A04"/>
+    <rect x="390" y="277" width="22" height="32" rx="3" fill="#5C1A04"/>
+    <rect x="425" y="277" width="22" height="32" rx="3" fill="#5C1A04"/>
+
+    <!-- Tier 2 -->
+    <rect x="248" y="226" width="204" height="50" fill="url(#towerGrad)"/>
+    <rect x="252" y="220" width="196" height="9" rx="1" fill="#C4622D"/>
+    <rect x="264" y="232" width="18" height="28" rx="2" fill="#5C1A04"/>
+    <rect x="295" y="232" width="18" height="28" rx="2" fill="#5C1A04"/>
+    <rect x="327" y="232" width="18" height="28" rx="2" fill="#5C1A04"/>
+    <rect x="359" y="232" width="18" height="28" rx="2" fill="#5C1A04"/>
+    <rect x="391" y="232" width="18" height="28" rx="2" fill="#5C1A04"/>
+    <rect x="420" y="232" width="18" height="28" rx="2" fill="#5C1A04"/>
+
+    <!-- Tier 3 -->
+    <rect x="272" y="184" width="156" height="46" fill="url(#towerGrad)"/>
+    <rect x="276" y="178" width="148" height="9" rx="1" fill="#C4622D"/>
+    <rect x="288" y="190" width="16" height="26" rx="2" fill="#5C1A04"/>
+    <rect x="316" y="190" width="16" height="26" rx="2" fill="#5C1A04"/>
+    <rect x="344" y="190" width="16" height="26" rx="2" fill="#5C1A04"/>
+    <rect x="372" y="190" width="16" height="26" rx="2" fill="#5C1A04"/>
+    <rect x="396" y="190" width="16" height="26" rx="2" fill="#5C1A04"/>
+
+    <!-- Tier 4 -->
+    <rect x="296" y="144" width="108" height="44" fill="url(#towerGrad)"/>
+    <rect x="299" y="138" width="102" height="9" rx="1" fill="#C4622D"/>
+    <rect x="310" y="150" width="14" height="24" rx="2" fill="#5C1A04"/>
+    <rect x="334" y="150" width="14" height="24" rx="2" fill="#5C1A04"/>
+    <rect x="358" y="150" width="14" height="24" rx="2" fill="#5C1A04"/>
+    <rect x="378" y="150" width="14" height="24" rx="2" fill="#5C1A04"/>
+
+    <!-- Tier 5 -->
+    <rect x="316" y="108" width="68" height="40" fill="url(#towerGrad)"/>
+    <rect x="319" y="103" width="62" height="8" rx="1" fill="#C4622D"/>
+    <rect x="328" y="113" width="12" height="22" rx="2" fill="#5C1A04"/>
+    <rect x="348" y="113" width="12" height="22" rx="2" fill="#5C1A04"/>
+    <rect x="364" y="113" width="12" height="22" rx="2" fill="#5C1A04"/>
+
+    <!-- Tier 6 (narrow) -->
+    <rect x="330" y="76" width="40" height="36" fill="url(#towerGrad)"/>
+    <rect x="332" y="71" width="36" height="7" rx="1" fill="#C4622D"/>
+
+    <!-- Octagonal neck -->
+    <polygon points="338,64 362,64 368,71 332,71" fill="#E8913A"/>
+
+    <!-- Kalasha (pot finial) -->
+    <ellipse cx="350" cy="53" rx="16" ry="11" fill="#C9A84C"/>
+    <rect x="344" y="42" width="12" height="12" rx="3" fill="#E8C97A"/>
+    <ellipse cx="350" cy="41" rx="7" ry="5" fill="#C9A84C"/>
+    <!-- Kalasha rings -->
+    <ellipse cx="350" cy="52" rx="16" ry="3" fill="#A07820" opacity="0.5"/>
+    <ellipse cx="350" cy="47" rx="11" ry="2" fill="#A07820" opacity="0.5"/>
+    <!-- Kalasha spike -->
+    <line x1="350" y1="37" x2="350" y2="24" stroke="#C9A84C" stroke-width="2.5"/>
+    <polygon points="350,18 354,28 346,28" fill="#E8C97A"/>
+    <!-- Kalasha flag -->
+    <path d="M350 24 Q360 20 368 23 Q358 27 350 24Z" fill="#C4622D"/>
+
+    <!-- Flagpoles (Dhvajasthambam) -->
+    <!-- Left pole -->
+    <rect x="155" y="230" width="8" height="200" rx="3" fill="#8B6914"/>
+    <rect x="152" y="420" width="14" height="10" rx="3" fill="#5C3A08"/>
+    <!-- Left flag -->
+    <path d="M163 235 Q185 238 188 248 Q185 255 163 255Z" fill="#C4622D"/>
+    <path d="M163 258 Q182 262 185 271 Q182 278 163 278Z" fill="#C9A84C"/>
+    <!-- Left pole kalasha -->
+    <ellipse cx="159" cy="228" rx="8" ry="6" fill="#C9A84C"/>
+    <line x1="159" y1="222" x2="159" y2="214" stroke="#C9A84C" stroke-width="2"/>
+    <polygon points="159,210 162,217 156,217" fill="#E8C97A"/>
+
+    <!-- Right pole -->
+    <rect x="537" y="230" width="8" height="200" rx="3" fill="#8B6914"/>
+    <rect x="534" y="420" width="14" height="10" rx="3" fill="#5C3A08"/>
+    <!-- Right flag -->
+    <path d="M537 235 Q515 238 512 248 Q515 255 537 255Z" fill="#C4622D"/>
+    <path d="M537 258 Q518 262 515 271 Q518 278 537 278Z" fill="#C9A84C"/>
+    <!-- Right pole kalasha -->
+    <ellipse cx="541" cy="228" rx="8" ry="6" fill="#C9A84C"/>
+    <line x1="541" y1="222" x2="541" y2="214" stroke="#C9A84C" stroke-width="2"/>
+    <polygon points="541,210 544,217 538,217" fill="#E8C97A"/>
+
+    <!-- Small side towers -->
+    <!-- Left mini gopuram -->
+    <rect x="130" y="335" width="70" height="40" fill="url(#towerGrad)" opacity="0.9"/>
+    <rect x="133" y="329" width="64" height="9" rx="1" fill="#C4622D" opacity="0.9"/>
+    <rect x="148" y="340" width="12" height="22" rx="2" fill="#5C1A04" opacity="0.9"/>
+    <rect x="170" y="340" width="12" height="22" rx="2" fill="#5C1A04" opacity="0.9"/>
+    <rect x="143" y="310" width="50" height="24" fill="url(#towerGrad)" opacity="0.85"/>
+    <rect x="145" y="305" width="46" height="8" rx="1" fill="#C4622D" opacity="0.85"/>
+    <rect x="155" y="315" width="10" height="14" rx="2" fill="#5C1A04" opacity="0.85"/>
+    <rect x="173" y="315" width="10" height="14" rx="2" fill="#5C1A04" opacity="0.85"/>
+    <!-- mini kalasha left -->
+    <ellipse cx="168" cy="303" rx="9" ry="6" fill="#C9A84C"/>
+    <line x1="168" y1="297" x2="168" y2="289" stroke="#C9A84C" stroke-width="1.5"/>
+    <polygon points="168,285 171,292 165,292" fill="#E8C97A"/>
+
+    <!-- Right mini gopuram -->
+    <rect x="500" y="335" width="70" height="40" fill="url(#towerGrad)" opacity="0.9"/>
+    <rect x="503" y="329" width="64" height="9" rx="1" fill="#C4622D" opacity="0.9"/>
+    <rect x="518" y="340" width="12" height="22" rx="2" fill="#5C1A04" opacity="0.9"/>
+    <rect x="540" y="340" width="12" height="22" rx="2" fill="#5C1A04" opacity="0.9"/>
+    <rect x="507" y="310" width="50" height="24" fill="url(#towerGrad)" opacity="0.85"/>
+    <rect x="509" y="305" width="46" height="8" rx="1" fill="#C4622D" opacity="0.85"/>
+    <rect x="519" y="315" width="10" height="14" rx="2" fill="#5C1A04" opacity="0.85"/>
+    <rect x="537" y="315" width="10" height="14" rx="2" fill="#5C1A04" opacity="0.85"/>
+    <!-- mini kalasha right -->
+    <ellipse cx="532" cy="303" rx="9" ry="6" fill="#C9A84C"/>
+    <line x1="532" y1="297" x2="532" y2="289" stroke="#C9A84C" stroke-width="1.5"/>
+    <polygon points="532,285 535,292 529,292" fill="#E8C97A"/>
+
+    <!-- Oil lamps (Deepam) flanking entrance -->
+    <g transform="translate(250,368)">
+      <ellipse cx="0" cy="0" rx="12" ry="6" fill="#C9A84C"/>
+      <ellipse cx="0" cy="-2" rx="8" ry="4" fill="#E8913A"/>
+      <rect x="-2" y="-14" width="4" height="12" fill="#9A6A14"/>
+      <ellipse cx="0" cy="-15" rx="5" ry="8" fill="#FFD050" opacity="0.9"/>
+      <ellipse cx="0" cy="-13" rx="3" ry="5" fill="#FF8800" opacity="0.7"/>
+    </g>
+    <g transform="translate(450,368)">
+      <ellipse cx="0" cy="0" rx="12" ry="6" fill="#C9A84C"/>
+      <ellipse cx="0" cy="-2" rx="8" ry="4" fill="#E8913A"/>
+      <rect x="-2" y="-14" width="4" height="12" fill="#9A6A14"/>
+      <ellipse cx="0" cy="-15" rx="5" ry="8" fill="#FFD050" opacity="0.9"/>
+      <ellipse cx="0" cy="-13" rx="3" ry="5" fill="#FF8800" opacity="0.7"/>
+    </g>
+
+    <!-- Decorative gold border top of mandapa -->
+    <line x1="150" y1="320" x2="550" y2="320" stroke="#C9A84C" stroke-width="1.5" opacity="0.7"/>
+    <line x1="150" y1="323" x2="550" y2="323" stroke="#E8913A" stroke-width="0.5" opacity="0.5"/>
+
+    <!-- Temple wall murals (decorative patterns) -->
+    <g opacity="0.4">
+      <circle cx="200" cy="340" r="5" fill="none" stroke="#C9A84C" stroke-width="1"/>
+      <circle cx="500" cy="340" r="5" fill="none" stroke="#C9A84C" stroke-width="1"/>
+      <path d="M180 345 Q200 336 220 345" stroke="#C9A84C" stroke-width="0.8" fill="none"/>
+      <path d="M480 345 Q500 336 520 345" stroke="#C9A84C" stroke-width="0.8" fill="none"/>
+    </g>
+  </svg>
+
+  <!-- Hero Text -->
+  <div class="hero-text" id="hero-text">
+    <p class="hero-blessing">ॐ गणेशाय नमः · திருமண வாழ்த்துக்கள்</p>
+    <h1 class="hero-names">
+      Ranjithkumar
+      <span class="hero-ampersand">&amp;</span>
+      Gomathi
+    </h1>
+    <p class="hero-date">17 · 18 · 19 &nbsp; November 2025 &nbsp; · &nbsp; Chennai</p>
+  </div>
+
+  <div class="scroll-hint">↓ &nbsp; scroll to explore &nbsp; ↓</div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     KOLAM DIVIDER 1
+═══════════════════════════════════════════ -->
+<svg class="kolam-divider" viewBox="0 0 640 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+    <circle cx="10" cy="10" r="1.5" fill="#C9A84C" opacity="0.5"/>
+  </pattern></defs>
+  <rect x="0" y="0" width="640" height="60" fill="url(#dots)"/>
+  <!-- Central kolam motif -->
+  <g transform="translate(320,30)">
+    <circle cx="0" cy="0" r="14" fill="none" stroke="#C9A84C" stroke-width="1.2"/>
+    <circle cx="0" cy="0" r="8" fill="none" stroke="#E8913A" stroke-width="1"/>
+    <circle cx="0" cy="0" r="3" fill="#C9A84C"/>
+    <line x1="-28" y1="0" x2="-18" y2="0" stroke="#C9A84C" stroke-width="1"/>
+    <line x1="18" y1="0" x2="28" y2="0" stroke="#C9A84C" stroke-width="1"/>
+    <line x1="0" y1="-28" x2="0" y2="-18" stroke="#C9A84C" stroke-width="1"/>
+    <line x1="0" y1="18" x2="0" y2="28" stroke="#C9A84C" stroke-width="1"/>
+    <circle cx="-22" cy="0" r="3" fill="none" stroke="#C9A84C" stroke-width="1"/>
+    <circle cx="22" cy="0" r="3" fill="none" stroke="#C9A84C" stroke-width="1"/>
+    <circle cx="0" cy="-22" r="3" fill="none" stroke="#C9A84C" stroke-width="1"/>
+    <circle cx="0" cy="22" r="3" fill="none" stroke="#C9A84C" stroke-width="1"/>
+    <!-- diagonal petals -->
+    <path d="M-10,-10 Q-20,-5 -16,0 Q-20,5 -10,10 Q-5,0 -10,-10Z" fill="#E8913A" opacity="0.4"/>
+    <path d="M10,-10 Q20,-5 16,0 Q20,5 10,10 Q5,0 10,-10Z" fill="#E8913A" opacity="0.4"/>
+    <!-- side decorations -->
+    <g transform="translate(-100,0)">
+      <circle cx="0" cy="0" r="6" fill="none" stroke="#C9A84C" stroke-width="0.8" opacity="0.6"/>
+      <circle cx="0" cy="0" r="2" fill="#C9A84C" opacity="0.6"/>
+      <line x1="-14" y1="0" x2="-8" y2="0" stroke="#C9A84C" stroke-width="0.8" opacity="0.6"/>
+      <line x1="8" y1="0" x2="14" y2="0" stroke="#C9A84C" stroke-width="0.8" opacity="0.6"/>
+    </g>
+    <g transform="translate(100,0)">
+      <circle cx="0" cy="0" r="6" fill="none" stroke="#C9A84C" stroke-width="0.8" opacity="0.6"/>
+      <circle cx="0" cy="0" r="2" fill="#C9A84C" opacity="0.6"/>
+      <line x1="-14" y1="0" x2="-8" y2="0" stroke="#C9A84C" stroke-width="0.8" opacity="0.6"/>
+      <line x1="8" y1="0" x2="14" y2="0" stroke="#C9A84C" stroke-width="0.8" opacity="0.6"/>
+    </g>
+    <!-- connecting wave lines -->
+    <path d="M-75 0 Q-55 -12 -42 0 Q-28 12 -18 0" stroke="#C9A84C" stroke-width="0.8" fill="none" opacity="0.5"/>
+    <path d="M75 0 Q55 -12 42 0 Q28 12 18 0" stroke="#C9A84C" stroke-width="0.8" fill="none" opacity="0.5"/>
+    <!-- full line -->
+    <line x1="-320" y1="0" x2="-130" y2="0" stroke="#C9A84C" stroke-width="0.5" opacity="0.25"/>
+    <line x1="130" y1="0" x2="320" y2="0" stroke="#C9A84C" stroke-width="0.5" opacity="0.25"/>
+  </g>
+</svg>
+
+<!-- ═══════════════════════════════════════════
+     BLESSING SECTION
+═══════════════════════════════════════════ -->
+<section id="blessing">
+  <div class="blessing-inner fade-in">
+    <div class="section-title">Divine Blessings</div>
+    <div class="section-subtitle">ஆசீர்வாதங்கள்</div>
+
+    <p class="blessing-verse">
+      "சுப மங்கல சாவதான் — சுப மங்கலம்"<br>
+      ஓம் நமஃ சிவாய &nbsp;·&nbsp; ஶ்ரீ மஹா கணபதயே நமஃ
+    </p>
+    <p class="blessing-translation">Together under the blessings of Lord Ganesha and the divine grace of all that is auspicious</p>
+
+    <div class="family-block">
+      <!-- Groom side -->
+      <div class="family-side">
+        <div class="family-heading">Groom's Family</div>
+        <div class="grandparent-name">
+          Late Shri.Lokhaiya naidu<br>
+          &amp; Late Smt. Muniyammal
+        </div>
+        <div class="parent-name">
+          Shri. Baskar<br>
+          Smt. Kavitha
+        </div>
+      </div>
+
+      <div class="family-divider"></div>
+
+      <!-- Bride side -->
+      <div class="family-side">
+        <div class="family-heading">Bride's Family</div>
+        <div class="grandparent-name">
+          Late Shri. Anandha nayakkar<br>
+          &amp; Late Smt. Swarnammal
+        </div>
+        <div class="parent-name">
+          Shri. Manokaran<br>
+          Smt. Nagavalli
+        </div>
+      </div>
+    </div>
+
+    <p class="couple-names-big">
+      Ranjithkumar
+      <span>weds</span>
+      Gomathi
+    </p>
+  </div>
+</section>
+
+<!-- KOLAM DIVIDER 2 -->
+<svg class="kolam-divider" viewBox="0 0 640 50" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <g transform="translate(320,25)">
+    <!-- Lotus pattern -->
+    <circle cx="0" cy="0" r="12" fill="none" stroke="#C9A84C" stroke-width="1"/>
+    <path d="M0,-20 Q8,-12 0,-5 Q-8,-12 0,-20Z" fill="#C9A84C" opacity="0.5"/>
+    <path d="M0,20 Q8,12 0,5 Q-8,12 0,20Z" fill="#C9A84C" opacity="0.5"/>
+    <path d="M-20,0 Q-12,8 -5,0 Q-12,-8 -20,0Z" fill="#C9A84C" opacity="0.5"/>
+    <path d="M20,0 Q12,8 5,0 Q12,-8 20,0Z" fill="#C9A84C" opacity="0.5"/>
+    <circle cx="0" cy="0" r="4" fill="#E8913A" opacity="0.8"/>
+    <line x1="-300" y1="0" x2="-25" y2="0" stroke="#C9A84C" stroke-width="0.5" opacity="0.3"/>
+    <line x1="25" y1="0" x2="300" y2="0" stroke="#C9A84C" stroke-width="0.5" opacity="0.3"/>
+    <!-- repeating diamond shapes -->
+    <g opacity="0.4">
+      <polygon points="-100,0 -90,-6 -80,0 -90,6" fill="none" stroke="#C9A84C" stroke-width="0.8"/>
+      <polygon points="80,0 90,-6 100,0 90,6" fill="none" stroke="#C9A84C" stroke-width="0.8"/>
+      <polygon points="-160,0 -150,-6 -140,0 -150,6" fill="none" stroke="#C9A84C" stroke-width="0.8"/>
+      <polygon points="140,0 150,-6 160,0 150,6" fill="none" stroke="#C9A84C" stroke-width="0.8"/>
+      <polygon points="-220,0 -210,-6 -200,0 -210,6" fill="none" stroke="#C9A84C" stroke-width="0.8"/>
+      <polygon points="200,0 210,-6 220,0 210,6" fill="none" stroke="#C9A84C" stroke-width="0.8"/>
+    </g>
+  </g>
+</svg>
+
+<!-- ═══════════════════════════════════════════
+     EVENTS SECTION
+═══════════════════════════════════════════ -->
+<section id="events-section">
+  <div class="section-title fade-in">Wedding Celebrations</div>
+  <div class="section-subtitle fade-in">திருமண நிகழ்வுகள்</div>
+
+  <div class="events-grid">
+
+    <!-- Mehendi -->
+    <div class="event-card fade-in">
+      <svg class="event-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="20" fill="#FBF0D0" stroke="#C9A84C" stroke-width="1.5"/>
+        <path d="M24 10 Q30 15 28 22 Q26 28 20 28 Q14 28 14 22 Q14 16 24 10Z" fill="#C9A84C" opacity="0.6"/>
+        <path d="M24 10 Q18 15 20 22 Q22 28 28 28 Q34 28 34 22 Q34 16 24 10Z" fill="#E8913A" opacity="0.4"/>
+        <circle cx="24" cy="22" r="5" fill="#C9A84C" opacity="0.8"/>
+        <circle cx="24" cy="22" r="2" fill="#7B1C1C"/>
+        <path d="M16 32 Q24 36 32 32" stroke="#C9A84C" stroke-width="1.2" fill="none"/>
+        <path d="M18 36 Q24 39 30 36" stroke="#E8913A" stroke-width="1" fill="none"/>
+      </svg>
+      <div class="event-tag">Day One</div>
+      <div class="event-name">Mehendi Night</div>
+      <div class="event-detail">
+        An evening of henna artistry, music, and laughter. Ladies adorned with intricate mehndi patterns while the family sings traditional folk songs.
+        <strong>17 Nov · 6:00 PM onwards</strong>
+        Venue: Pillai Residence, T. Nagar
+      </div>
+    </div>
+
+    <!-- Haldi / Nalangu -->
+    <div class="event-card fade-in">
+      <svg class="event-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="20" fill="#FBF0D0" stroke="#C9A84C" stroke-width="1.5"/>
+        <!-- Turmeric pot -->
+        <ellipse cx="24" cy="30" rx="12" ry="8" fill="#E8C040" opacity="0.8"/>
+        <rect x="14" y="22" width="20" height="10" rx="3" fill="#D4A820"/>
+        <ellipse cx="24" cy="22" rx="10" ry="4" fill="#E8C040"/>
+        <ellipse cx="24" cy="22" rx="7" ry="2.5" fill="#F0D050" opacity="0.7"/>
+        <!-- leaves -->
+        <path d="M10 18 Q8 12 14 10 Q12 16 10 18Z" fill="#4A8A30" opacity="0.7"/>
+        <path d="M38 18 Q40 12 34 10 Q36 16 38 18Z" fill="#4A8A30" opacity="0.7"/>
+        <!-- dots -->
+        <circle cx="18" cy="30" r="2" fill="#F0D050" opacity="0.6"/>
+        <circle cx="24" cy="33" r="2" fill="#F0D050" opacity="0.6"/>
+        <circle cx="30" cy="30" r="2" fill="#F0D050" opacity="0.6"/>
+      </svg>
+      <div class="event-tag">Day One</div>
+      <div class="event-name">Nalangu & Haldi</div>
+      <div class="event-detail">
+        The sacred turmeric ceremony — a joyful ritual where family applies haldi to the bride and groom, blessing them with radiance and prosperity.
+        <strong>17 Nov · 10:00 AM</strong>
+        Venue: Iyer Residence, Mylapore
+      </div>
+    </div>
+
+    <!-- Sangeet -->
+    <div class="event-card fade-in">
+      <svg class="event-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="20" fill="#FBF0D0" stroke="#C9A84C" stroke-width="1.5"/>
+        <!-- Veena/instrument silhouette -->
+        <path d="M16 36 Q14 28 18 22 Q22 16 24 12 Q26 16 30 22 Q34 28 32 36 Q28 38 24 38 Q20 38 16 36Z" fill="#9A4A10" opacity="0.5"/>
+        <circle cx="24" cy="14" r="5" fill="#C9A84C" opacity="0.7"/>
+        <line x1="24" y1="19" x2="24" y2="35" stroke="#7A3008" stroke-width="1.5"/>
+        <!-- strings -->
+        <line x1="20" y1="18" x2="22" y2="34" stroke="#C9A84C" stroke-width="0.7" opacity="0.6"/>
+        <line x1="28" y1="18" x2="26" y2="34" stroke="#C9A84C" stroke-width="0.7" opacity="0.6"/>
+        <!-- music notes -->
+        <text x="32" y="16" font-size="8" fill="#C9A84C" opacity="0.7">♪</text>
+        <text x="14" y="20" font-size="6" fill="#E8913A" opacity="0.7">♫</text>
+      </svg>
+      <div class="event-tag">Day One Eve</div>
+      <div class="event-name">Sangeet Evening</div>
+      <div class="event-detail">
+        A vibrant evening of classical Bharatanatyam performances, folk dances, and heartfelt speeches from both families celebrating the union.
+        <strong>17 Nov · 7:30 PM</strong>
+        Narada Gana Sabha, Chennai
+      </div>
+    </div>
+
+    <!-- Wedding -->
+    <div class="event-card fade-in" style="border-color: #C9A84C88; background: linear-gradient(135deg, #FDF6E3, #FBF0D0);">
+      <svg class="event-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="20" fill="#C9A84C" opacity="0.2" stroke="#C9A84C" stroke-width="1.5"/>
+        <!-- Mangalsutra / Thali -->
+        <path d="M16 14 Q24 8 32 14 Q36 20 32 28 Q28 36 24 38 Q20 36 16 28 Q12 20 16 14Z" fill="none" stroke="#C9A84C" stroke-width="1.5"/>
+        <circle cx="24" cy="26" r="6" fill="#C9A84C" opacity="0.7"/>
+        <!-- traditional symbol -->
+        <path d="M21 26 Q24 20 27 26 Q24 32 21 26Z" fill="#7B1C1C" opacity="0.8"/>
+        <circle cx="24" cy="14" r="3" fill="#C9A84C"/>
+        <!-- wedding flame -->
+        <ellipse cx="24" cy="38" rx="4" ry="6" fill="#FF8800" opacity="0.5"/>
+        <ellipse cx="24" cy="40" rx="2.5" ry="3" fill="#FFD050" opacity="0.6"/>
+      </svg>
+      <div class="event-tag" style="border-color:#C9A84C; color: var(--deep-red);">Main Event</div>
+      <div class="event-name">Muhurtham</div>
+      <div class="event-detail">
+        The sacred wedding ceremony — Saptapadi (seven vows around the sacred fire), tying of the Thali, and Sapta-padi blessings from the priest.
+        <strong>18 Nov · 7:11 AM (Auspicious Muhurtham)</strong>
+        Sri Kapaleeshwarar Temple Hall, Mylapore
+      </div>
+    </div>
+
+    <!-- Reception -->
+    <div class="event-card fade-in">
+      <svg class="event-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="20" fill="#FBF0D0" stroke="#C9A84C" stroke-width="1.5"/>
+        <!-- Flower garland motif -->
+        <circle cx="24" cy="24" r="10" fill="none" stroke="#E8913A" stroke-width="1" stroke-dasharray="3 2"/>
+        <circle cx="24" cy="14" r="4" fill="#C4622D" opacity="0.6"/>
+        <circle cx="32" cy="19" r="4" fill="#C9A84C" opacity="0.6"/>
+        <circle cx="32" cy="29" r="4" fill="#C4622D" opacity="0.6"/>
+        <circle cx="24" cy="34" r="4" fill="#C9A84C" opacity="0.6"/>
+        <circle cx="16" cy="29" r="4" fill="#C4622D" opacity="0.6"/>
+        <circle cx="16" cy="19" r="4" fill="#C9A84C" opacity="0.6"/>
+        <circle cx="24" cy="24" r="4" fill="#7B1C1C" opacity="0.5"/>
+      </svg>
+      <div class="event-tag">Day Two</div>
+      <div class="event-name">Grand Reception</div>
+      <div class="event-detail">
+        An elegant evening of celebrations as the newlyweds receive the blessings and warmth of family and friends. Fine dining and live music.
+        <strong>18 Nov · 7:00 PM</strong>
+        The Leela Palace, Adyar, Chennai
+      </div>
+    </div>
+
+    <!-- Seemantham/Grihapravesh -->
+    <div class="event-card fade-in">
+      <svg class="event-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="20" fill="#FBF0D0" stroke="#C9A84C" stroke-width="1.5"/>
+        <!-- Kalash -->
+        <ellipse cx="24" cy="30" rx="10" ry="7" fill="#C9A84C" opacity="0.5"/>
+        <rect x="16" y="20" width="16" height="12" rx="2" fill="#E8C97A" opacity="0.7"/>
+        <ellipse cx="24" cy="20" rx="8" ry="3" fill="#C9A84C" opacity="0.8"/>
+        <rect x="20" y="12" width="8" height="8" rx="1" fill="#C9A84C"/>
+        <ellipse cx="24" cy="12" rx="5" ry="3" fill="#E8C97A"/>
+        <!-- mango leaves -->
+        <path d="M12 18 Q8 10 14 8 Q12 14 12 18Z" fill="#3A7020" opacity="0.7"/>
+        <path d="M36 18 Q40 10 34 8 Q36 14 36 18Z" fill="#3A7020" opacity="0.7"/>
+        <path d="M15 16 Q11 9 17 7 Q15 13 15 16Z" fill="#4A8A30" opacity="0.6"/>
+        <path d="M33 16 Q37 9 31 7 Q33 13 33 16Z" fill="#4A8A30" opacity="0.6"/>
+        <path d="M24 8 Q24 4 24 2" stroke="#C9A84C" stroke-width="1.5"/>
+        <polygon points="24,0 27,5 21,5" fill="#E8C97A"/>
+      </svg>
+      <div class="event-tag">Day Three</div>
+      <div class="event-name">Grihapravesh</div>
+      <div class="event-detail">
+        The joyful homecoming ceremony as the bride enters her new home, welcomed with a Kalash Puja, flower petals, and heartfelt prayers for a blessed life.
+        <strong>19 Nov · 11:00 AM</strong>
+        Iyer Residence, Mylapore
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- KOLAM DIVIDER 3 -->
+<svg class="kolam-divider" viewBox="0 0 640 50" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <g transform="translate(320,25)">
+    <path d="M-300,0 Q-150,-8 0,0 Q150,8 300,0" stroke="#C9A84C" stroke-width="0.8" fill="none" opacity="0.3"/>
+    <path d="M-300,0 Q-150,8 0,0 Q150,-8 300,0" stroke="#E8913A" stroke-width="0.6" fill="none" opacity="0.25"/>
+    <!-- central flower -->
+    <g>
+      <path d="M0,-18 Q6,-10 0,-4 Q-6,-10 0,-18Z" fill="#C9A84C" opacity="0.6"/>
+      <path d="M0,18 Q6,10 0,4 Q-6,10 0,18Z" fill="#C9A84C" opacity="0.6"/>
+      <path d="M-18,0 Q-10,6 -4,0 Q-10,-6 -18,0Z" fill="#C9A84C" opacity="0.6"/>
+      <path d="M18,0 Q10,6 4,0 Q10,-6 18,0Z" fill="#C9A84C" opacity="0.6"/>
+      <path d="M-12,-12 Q-4,-8 -4,-4 Q-8,-4 -12,-12Z" fill="#E8913A" opacity="0.5"/>
+      <path d="M12,-12 Q4,-8 4,-4 Q8,-4 12,-12Z" fill="#E8913A" opacity="0.5"/>
+      <path d="M-12,12 Q-4,8 -4,4 Q-8,4 -12,12Z" fill="#E8913A" opacity="0.5"/>
+      <path d="M12,12 Q4,8 4,4 Q8,4 12,12Z" fill="#E8913A" opacity="0.5"/>
+      <circle cx="0" cy="0" r="4" fill="#C9A84C" opacity="0.9"/>
+    </g>
+    <!-- side mini flowers -->
+    <g transform="translate(-100,0)" opacity="0.5">
+      <path d="M0,-10 Q4,-6 0,-2 Q-4,-6 0,-10Z" fill="#C9A84C"/>
+      <path d="M0,10 Q4,6 0,2 Q-4,6 0,10Z" fill="#C9A84C"/>
+      <path d="M-10,0 Q-6,4 -2,0 Q-6,-4 -10,0Z" fill="#C9A84C"/>
+      <path d="M10,0 Q6,4 2,0 Q6,-4 10,0Z" fill="#C9A84C"/>
+      <circle cx="0" cy="0" r="2.5" fill="#E8913A"/>
+    </g>
+    <g transform="translate(100,0)" opacity="0.5">
+      <path d="M0,-10 Q4,-6 0,-2 Q-4,-6 0,-10Z" fill="#C9A84C"/>
+      <path d="M0,10 Q4,6 0,2 Q-4,6 0,10Z" fill="#C9A84C"/>
+      <path d="M-10,0 Q-6,4 -2,0 Q-6,-4 -10,0Z" fill="#C9A84C"/>
+      <path d="M10,0 Q6,4 2,0 Q6,-4 10,0Z" fill="#C9A84C"/>
+      <circle cx="0" cy="0" r="2.5" fill="#E8913A"/>
+    </g>
+  </g>
+</svg>
+
+<!-- ═══════════════════════════════════════════
+     VENUE SECTION
+═══════════════════════════════════════════ -->
+<section id="venue-section">
+  <div class="venue-inner fade-in">
+    <div class="section-title">Venue</div>
+    <div class="section-subtitle">திருமண இடம்</div>
+
+    <div class="venue-name">Sri Kapaleeshwarar Temple Kalyana Mandapam</div>
+    <div class="venue-address">
+      Kapaleeshwarar Temple Street, Mylapore<br>
+      Chennai — 600 004, Tamil Nadu
+    </div>
+
+    <!-- Decorative venue map placeholder -->
+    <div class="venue-map">
+      <svg width="100%" height="100%" viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg">
+        <!-- Road grid -->
+        <rect x="0" y="0" width="600" height="280" fill="#1A0A04"/>
+        <line x1="0" y1="100" x2="600" y2="100" stroke="#3A1A08" stroke-width="20"/>
+        <line x1="0" y1="180" x2="600" y2="180" stroke="#3A1A08" stroke-width="20"/>
+        <line x1="150" y1="0" x2="150" y2="280" stroke="#3A1A08" stroke-width="20"/>
+        <line x1="350" y1="0" x2="350" y2="280" stroke="#3A1A08" stroke-width="20"/>
+        <line x1="500" y1="0" x2="500" y2="280" stroke="#3A1A08" stroke-width="14"/>
+        <!-- Road dashes -->
+        <line x1="0" y1="100" x2="600" y2="100" stroke="#C9A84C" stroke-width="1" stroke-dasharray="20 15" opacity="0.3"/>
+        <line x1="0" y1="180" x2="600" y2="180" stroke="#C9A84C" stroke-width="1" stroke-dasharray="20 15" opacity="0.3"/>
+        <!-- blocks -->
+        <rect x="160" y="110" width="180" height="60" rx="3" fill="#2E1205" opacity="0.8"/>
+        <rect x="360" y="110" width="130" height="60" rx="3" fill="#2E1205" opacity="0.8"/>
+        <rect x="160" y="190" width="180" height="80" rx="3" fill="#2E1205" opacity="0.8"/>
+        <!-- venue marker -->
+        <circle cx="300" cy="140" r="22" fill="#C9A84C" opacity="0.9"/>
+        <path d="M300 118 Q316 130 316 140 Q316 155 300 162 Q284 155 284 140 Q284 130 300 118Z" fill="#7B1C1C"/>
+        <circle cx="300" cy="140" r="7" fill="#FDF6E3"/>
+        <!-- pin tail -->
+        <line x1="300" y1="162" x2="300" y2="176" stroke="#C9A84C" stroke-width="2.5"/>
+        <circle cx="300" cy="177" r="3" fill="#C9A84C"/>
+        <!-- label -->
+        <rect x="215" y="195" width="170" height="28" rx="4" fill="#C9A84C" opacity="0.9"/>
+        <text x="300" y="213" text-anchor="middle" font-family="serif" font-size="11" fill="#1A0A04" font-weight="600">Kapaleeshwarar Temple Hall</text>
+        <!-- road labels -->
+        <text x="75" y="96" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#C9A84C" opacity="0.5">Dr. Radha Krishnan Salai</text>
+        <text x="500" y="96" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#C9A84C" opacity="0.5" transform="rotate(-90, 500, 96)">Luz Church Road</text>
+      </svg>
+    </div>
+
+    <a href="#rsvp-section" class="rsvp-btn">RSVP Now</a>
+  </div>
+</section>
+
+<!-- KOLAM DIVIDER 4 -->
+<svg class="kolam-divider" viewBox="0 0 640 50" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <g transform="translate(320,25)">
+    <line x1="-300" y1="0" x2="300" y2="0" stroke="#C9A84C" stroke-width="0.5" opacity="0.3"/>
+    <!-- repeating kolam dots -->
+    <g opacity="0.5">
+      <circle cx="-240" cy="0" r="2" fill="#C9A84C"/>
+      <circle cx="-180" cy="0" r="2" fill="#C9A84C"/>
+      <circle cx="-120" cy="0" r="3" fill="#E8913A"/>
+      <circle cx="-60" cy="0" r="2" fill="#C9A84C"/>
+      <circle cx="0" cy="0" r="4" fill="#C9A84C"/>
+      <circle cx="60" cy="0" r="2" fill="#C9A84C"/>
+      <circle cx="120" cy="0" r="3" fill="#E8913A"/>
+      <circle cx="180" cy="0" r="2" fill="#C9A84C"/>
+      <circle cx="240" cy="0" r="2" fill="#C9A84C"/>
+      <!-- above/below dots -->
+      <circle cx="-210" cy="-10" r="1.5" fill="#C9A84C" opacity="0.6"/>
+      <circle cx="-150" cy="-10" r="1.5" fill="#C9A84C" opacity="0.6"/>
+      <circle cx="-90" cy="-10" r="1.5" fill="#C9A84C" opacity="0.6"/>
+      <circle cx="-30" cy="-10" r="1.5" fill="#C9A84C" opacity="0.6"/>
+      <circle cx="30" cy="-10" r="1.5" fill="#C9A84C" opacity="0.6"/>
+      <circle cx="90" cy="-10" r="1.5" fill="#C9A84C" opacity="0.6"/>
+      <circle cx="150" cy="-10" r="1.5" fill="#C9A84C" opacity="0.6"/>
+      <circle cx="210" cy="-10" r="1.5" fill="#C9A84C" opacity="0.6"/>
+      <circle cx="-210" cy="10" r="1.5" fill="#C9A84C" opacity="0.6"/>
+      <circle cx="-150" cy="10" r="1.5" fill="#C9A84C" opacity="0.6"/>
+      <circle cx="-90" cy="10" r="1.5" fill="#C9A84C" opacity="0.6"/>
+      <circle cx="-30" cy="10" r="1.5" fill="#C9A84C" opacity="0.6"/>
+      <circle cx="30" cy="10" r="1.5" fill="#C9A84C" opacity="0.6"/>
+      <circle cx="90" cy="10" r="1.5" fill="#C9A84C" opacity="0.6"/>
+      <circle cx="150" cy="10" r="1.5" fill="#C9A84C" opacity="0.6"/>
+      <circle cx="210" cy="10" r="1.5" fill="#C9A84C" opacity="0.6"/>
+    </g>
+  </g>
+</svg>
+
+<!-- ═══════════════════════════════════════════
+     RSVP SECTION
+═══════════════════════════════════════════ -->
+<section id="rsvp-section">
+  <div class="section-title fade-in">Kindly Respond</div>
+  <div class="section-subtitle fade-in">உங்கள் வருகையை உறுதிப்படுத்தவும்</div>
+
+  <div class="rsvp-form-wrap fade-in">
+    <div class="form-group">
+      <label>Your Full Name</label>
+      <input type="text" placeholder="e.g. Ramesh Krishnan" />
+    </div>
+    <div class="form-group">
+      <label>Mobile Number</label>
+      <input type="tel" placeholder="+91 98765 43210" />
+    </div>
+    <div class="form-group">
+      <label>Number of Guests</label>
+      <select>
+        <option>1 guest</option>
+        <option>2 guests</option>
+        <option>3 guests</option>
+        <option>4 guests</option>
+        <option>5 or more</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Events Attending</label>
+      <select>
+        <option>All events</option>
+        <option>Mehendi & Nalangu only</option>
+        <option>Wedding Muhurtham only</option>
+        <option>Reception only</option>
+        <option>Muhurtham + Reception</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Message (Optional)</label>
+      <textarea rows="3" placeholder="Your blessings or any dietary preferences…"></textarea>
+    </div>
+    <button class="form-submit" onclick="handleRSVP()">Confirm Attendance</button>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════ -->
+<footer>
+  <!-- Decorative lotus -->
+  <svg width="80" height="50" viewBox="0 0 80 50" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:0 auto 24px;opacity:0.7">
+    <path d="M40,45 Q28,35 20,25 Q14,15 24,10 Q32,6 40,18 Q48,6 56,10 Q66,15 60,25 Q52,35 40,45Z" fill="none" stroke="#C9A84C" stroke-width="1.2"/>
+    <path d="M40,45 Q32,32 28,20 Q26,10 34,8 Q40,6 40,18 Q40,6 46,8 Q54,10 52,20 Q48,32 40,45Z" fill="#C9A84C" opacity="0.25"/>
+    <circle cx="40" cy="25" r="5" fill="#C9A84C" opacity="0.5"/>
+    <circle cx="40" cy="25" r="2" fill="#E8913A"/>
+    <line x1="30" y1="47" x2="50" y2="47" stroke="#C9A84C" stroke-width="0.8" opacity="0.4"/>
+  </svg>
+
+  <p class="footer-blessing">"வாழ்க வளமுடன் — வாழிய பல்லாண்டு"</p>
+  <p class="footer-names">Ranjithkumar &amp; Gomathi</p>
+  <p class="footer-date">17 · 18 · 19 NOVEMBER 2025 &nbsp;·&nbsp; CHENNAI</p>
+
+  <svg width="200" height="20" viewBox="0 0 200 20" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:24px auto 0;opacity:0.3">
+    <line x1="0" y1="10" x2="200" y2="10" stroke="#C9A84C" stroke-width="0.5"/>
+    <circle cx="100" cy="10" r="3" fill="#C9A84C"/>
+    <circle cx="85" cy="10" r="1.5" fill="#C9A84C"/>
+    <circle cx="115" cy="10" r="1.5" fill="#C9A84C"/>
+  </svg>
+</footer>
+
+<script>
+// ─── STARS ───────────────────────────────
+const canvas = document.getElementById('stars-canvas');
+const ctx = canvas.getContext('2d');
+let stars = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+function createStars() {
+  stars = [];
+  const count = Math.floor((canvas.width * canvas.height) / 3000);
+  for (let i = 0; i < count; i++) {
+    stars.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height * 0.75,
+      r: Math.random() * 1.8 + 0.3,
+      opacity: Math.random() * 0.7 + 0.3,
+      twinkleSpeed: Math.random() * 0.02 + 0.005,
+      twinklePhase: Math.random() * Math.PI * 2
+    });
+  }
+}
+
+let animFrame = 0;
+function drawStars() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  animFrame += 0.016;
+  stars.forEach(s => {
+    const opacity = s.opacity * (0.6 + 0.4 * Math.sin(animFrame * s.twinkleSpeed * 60 + s.twinklePhase));
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255, 235, 180, ${opacity})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(drawStars);
+}
+
+resizeCanvas();
+createStars();
+drawStars();
+window.addEventListener('resize', () => { resizeCanvas(); createStars(); });
+
+// ─── PARALLAX HERO TEXT ────────────────────
+const heroText = document.getElementById('hero-text');
+const templeSvg = document.getElementById('temple-svg');
+
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  const heroH = document.getElementById('hero').offsetHeight;
+
+  // Parallax text
+  if (scrollY < heroH) {
+    const pct = scrollY / heroH;
+    heroText.style.transform = `translateY(${scrollY * 0.35}px)`;
+    heroText.style.opacity = 1 - pct * 1.8;
+    templeSvg.style.transform = `translateX(-50%) translateY(${scrollY * 0.12}px)`;
+  }
+
+  // ─── FLOATING LAMPS ────────────────────
+  const lampLeft = document.getElementById('lamp-left');
+  const lampRight = document.getElementById('lamp-right');
+  const trigger = heroH * 0.3;
+
+  if (scrollY > trigger) {
+    lampLeft.classList.add('visible');
+    lampRight.classList.add('visible');
+    const offset = Math.min((scrollY - trigger) * 0.25, window.innerHeight * 0.5);
+    lampLeft.style.top = (30 + offset * 0.1) + 'vh';
+    lampRight.style.top = (35 + offset * 0.08) + 'vh';
+  } else {
+    lampLeft.classList.remove('visible');
+    lampRight.classList.remove('visible');
+  }
+
+  // ─── SCROLL ANIMATIONS ────────────────────
+  document.querySelectorAll('.fade-in').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.88) {
+      el.classList.add('visible');
+    }
+  });
+});
+
+// ─── RSVP HANDLER ──────────────────────────
+function handleRSVP() {
+  const btn = document.querySelector('.form-submit');
+  btn.textContent = '✓ Thank you — We look forward to celebrating with you!';
+  btn.style.background = 'linear-gradient(135deg, #3A7020, #4A9A28)';
+  btn.disabled = true;
+}
+
+// ─── INITIAL FADE CHECK ───────────────────
+document.querySelectorAll('.fade-in').forEach(el => {
+  const rect = el.getBoundingClientRect();
+  if (rect.top < window.innerHeight * 0.88) el.classList.add('visible');
+});
+</script>
+</body>
+</html>
